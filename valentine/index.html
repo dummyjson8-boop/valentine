@@ -1,0 +1,252 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Modern Valentine Proposal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF4D6D",
+              secondary: "#FFB3C1",
+              "background-light": "#FFF5F7",
+              "background-dark": "#1A1012",
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1.5rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .dark .glass {
+        background: rgba(30, 20, 22, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .heart-frame {
+        clip-path: path(
+          "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+        );
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-sans transition-colors duration-300 min-h-screen flex flex-col"
+  >
+    <button
+      class="fixed top-6 right-6 p-2 rounded-full glass text-primary z-50"
+      onclick="document.documentElement.classList.toggle('dark')"
+    >
+      <span class="material-icons dark:hidden">dark_mode</span>
+      <span class="material-icons hidden dark:block">light_mode</span>
+    </button>
+    <div
+      class="flex flex-col items-center justify-center flex-1 w-full max-w-md mx-auto px-4 py-6 relative"
+    >
+      <div
+        class="absolute top-0 left-0 w-full flex justify-center opacity-20 pointer-events-none"
+      >
+        <div class="w-64 h-64 bg-primary blur-[100px] rounded-full"></div>
+      </div>
+      <header class="text-center space-y-1 z-10 mb-4">
+        <h1
+          class="font-display italic text-3xl sm:text-4xl md:text-5xl text-gray-900 dark:text-white leading-tight"
+        >
+          Will you be my
+        </h1>
+        <span
+          class="text-primary font-display italic text-4xl sm:text-5xl md:text-6xl block"
+        >
+          valentine?
+        </span>
+      </header>
+      <div
+        class="relative w-full flex items-center justify-center animate-float mb-4"
+      >
+        <div
+          class="absolute -top-3 -left-3 w-10 h-10 glass rounded-full flex items-center justify-center text-primary shadow-lg"
+        >
+          <span class="material-icons text-lg">favorite</span>
+        </div>
+        <div
+          class="absolute -bottom-3 -right-3 w-12 h-12 glass rounded-full flex items-center justify-center text-primary shadow-lg"
+        >
+          <span class="material-icons text-xl">auto_awesome</span>
+        </div>
+        <div
+          class="w-64 h-64 sm:w-72 sm:h-72 glass rounded-3xl p-3 shadow-2xl overflow-hidden flex items-center justify-center"
+        >
+          <div class="w-full h-full relative group">
+            <div
+              class="w-full h-full bg-primary/10 rounded-2xl overflow-hidden flex items-center justify-center"
+            >
+              <div
+                class="w-full h-full bg-gradient-to-br from-primary via-secondary to-primary/80 opacity-90 animate-pulse"
+              ></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <img
+                  id="proposal-img"
+                  alt="Romantic couple silhouette"
+                  class="w-full h-full object-cover mix-blend-overlay opacity-80 transition-opacity duration-300"
+                  src="images/p4.jpg"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-full space-y-3 z-10 max-w-sm">
+        <div class="flex flex-row gap-3 w-full">
+          <button
+            class="flex-1 bg-primary hover:bg-opacity-90 active:scale-95 transition-all text-white py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg shadow-lg shadow-primary/30 flex items-center justify-center gap-2"
+            onclick="handleYes()"
+          >
+            <span>Yes!</span>
+            <span class="material-icons text-base">favorite</span>
+          </button>
+          <button
+            class="flex-1 glass hover:bg-white/90 dark:hover:bg-black/40 text-gray-700 dark:text-gray-300 py-3 sm:py-4 rounded-xl font-medium text-base sm:text-lg transition-all active:scale-95"
+            id="no-btn"
+            onclick="handleNo()"
+          >
+            No
+          </button>
+        </div>
+        <p
+          class="text-center text-gray-500 dark:text-gray-400 text-xs sm:text-sm font-medium tracking-wide"
+        >
+          MADE WITH LOVE
+        </p>
+      </div>
+    </div>
+    <div
+      class="fixed inset-0 z-[100] hidden items-center justify-center p-6"
+      id="success-modal"
+    >
+      <div class="absolute inset-0 bg-black/40 backdrop-blur-md"></div>
+      <div
+        class="glass relative w-full max-w-xs p-10 rounded-3xl text-center space-y-6 animate-[bounce_0.5s_ease-in-out]"
+      >
+        <div
+          class="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto text-primary"
+        >
+          <span class="material-icons text-4xl">celebration</span>
+        </div>
+        <div class="space-y-2">
+          <h3
+            class="font-display italic text-3xl text-gray-900 dark:text-white"
+          >
+            Yay!
+          </h3>
+          <p class="text-gray-600 dark:text-gray-400">
+            Can't wait to spend the day with you!
+          </p>
+        </div>
+        <button
+          class="w-full bg-primary text-white py-3 rounded-xl font-semibold"
+          onclick="closeModal()"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+    <script>
+      const images = ["images/p1.jpg", "images/p2.jpg", "images/p3.jpg"];
+      let currentImageIndex = 0;
+
+      function moveButton() {
+        const btn = document.getElementById("no-btn");
+        const x = Math.random() * (window.innerWidth - btn.clientWidth - 40);
+        const y = Math.random() * (window.innerHeight - btn.clientHeight - 40);
+        btn.style.position = "fixed";
+        btn.style.left = `${x}px`;
+        btn.style.top = `${y}px`;
+        btn.style.width = "120px"; // Set a fixed width when moving
+        btn.style.zIndex = "1000";
+      }
+      function handleYes() {
+        window.location.href = "page1.html";
+      }
+      function handleNo() {
+        moveButton();
+        const img = document.getElementById("proposal-img");
+        img.style.opacity = "0";
+        setTimeout(() => {
+          currentImageIndex = (currentImageIndex + 1) % images.length;
+          img.src = images[currentImageIndex];
+          img.style.opacity = "0.8";
+        }, 150);
+      }
+      function closeModal() {
+        const modal = document.getElementById("success-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.innerHTML =
+          '<span class="material-icons text-primary">favorite</span>';
+        heart.className =
+          "fixed pointer-events-none z-[110] transition-all duration-1000 ease-out";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.opacity = "1";
+        heart.style.transform = `scale(${Math.random() * 1.5 + 0.5})`;
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.style.top = "-10vh";
+          heart.style.left =
+            parseFloat(heart.style.left) + (Math.random() * 40 - 20) + "vw";
+          heart.style.opacity = "0";
+        }, 100);
+        setTimeout(() => {
+          heart.remove();
+        }, 1200);
+      }
+    </script>
+  </body>
+</html>
